@@ -22,7 +22,7 @@ import { SeoService } from '../../services/seo.service';
             <span class="gold-divider__line"></span>
           </div>
           <p class="lead">
-            Saved locally in your browser via LocalStorage · Indicative demo checkout (no payment gateway connected).
+            Saved locally in your browser · Send your full order directly on WhatsApp (+91 82914 29231).
           </p>
         </div>
       </section>

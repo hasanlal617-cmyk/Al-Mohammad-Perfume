@@ -98,7 +98,7 @@ import { CartService } from '../../services/cart.service';
               <strong>{{ cart.formatInr(cart.subtotalInr()) }}</strong>
             </div>
             <p class="drawer-disclaimer">
-              Indicative demo pricing · No online payment is processed on this preview.
+              Official INR pricing · Order directly via WhatsApp from the full bag page.
             </p>
             <div class="drawer-actions">
               <a routerLink="/bag" class="btn btn--primary btn--full" (click)="cart.closeDrawer()">

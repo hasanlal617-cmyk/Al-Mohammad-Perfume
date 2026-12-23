@@ -92,7 +92,10 @@ function makeProduct(
   accentTheme: Product['accentTheme'],
   options: ProductOptions
 ): Product {
-  const price20 = options.price20 ?? 599;
+  const isSignature = Boolean(options.isBestSeller);
+  const price20 = isSignature ? 250 : 200;
+  const price50 = isSignature ? 400 : 350;
+  const price100 = isSignature ? 550 : 500;
   const imgMain = `images/perfumes/${slug}.webp`;
   const extra = options.extraImages ?? [
     'images/products/purple-oud-box.webp',
@@ -104,7 +107,7 @@ function makeProduct(
     slug,
     name,
     subtitle: options.isBestSeller
-      ? 'Our Best Perfumes · Eau de Parfum'
+      ? 'Signature Best Perfume · Eau de Parfum'
       : 'Our Premium Perfumes · Eau de Parfum',
     category,
     collectionSlug,
@@ -122,8 +125,8 @@ function makeProduct(
     images: [imgMain, ...extra],
     sizes: [
       { label: '20ml', volumeMl: 20, flOz: '0.68 FL.OZ', priceInr: price20 },
-      { label: '50ml', volumeMl: 50, flOz: '1.7 FL.OZ', priceInr: Math.round(price20 * 2.15) },
-      { label: '100ml', volumeMl: 100, flOz: '3.4 FL.OZ', priceInr: Math.round(price20 * 3.6) },
+      { label: '50ml', volumeMl: 50, flOz: '1.7 FL.OZ', priceInr: price50 },
+      { label: '100ml', volumeMl: 100, flOz: '3.4 FL.OZ', priceInr: price100 },
     ],
     notes: {
       top: options.notes.top,

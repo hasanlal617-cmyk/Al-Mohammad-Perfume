@@ -128,21 +128,21 @@ import { SeoService } from '../../services/seo.service';
 
               <div class="featured-specs">
                 <div class="spec-item">
-                  <span class="spec-label">Standard Volume</span>
-                  <span class="spec-value">20ml · 0.68 FL.OZ</span>
+                  <span class="spec-label">20ml · 0.68 FL.OZ</span>
+                  <span class="spec-value price-gold">₹250</span>
                 </div>
                 <div class="spec-item">
-                  <span class="spec-label">Also Available</span>
-                  <span class="spec-value">50ml · 100ml</span>
+                  <span class="spec-label">50ml · 1.7 FL.OZ</span>
+                  <span class="spec-value price-gold">₹400</span>
                 </div>
                 <div class="spec-item">
-                  <span class="spec-label">Indicative Price</span>
-                  <span class="spec-value price-gold">{{ cart.formatInr(purpleOud.priceInr) }}*</span>
+                  <span class="spec-label">100ml · 3.4 FL.OZ</span>
+                  <span class="spec-value price-gold">₹550</span>
                 </div>
               </div>
 
               <p class="featured-disclaimer">
-                *Retail pricing and olfactory notes can be updated with final confirmed specifications.
+                Signature Best Perfume pricing · Standard collection starts at ₹200 (20ml), ₹350 (50ml), ₹500 (100ml).
               </p>
 
               <div class="featured-actions">

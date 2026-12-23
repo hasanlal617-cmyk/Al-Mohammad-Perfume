@@ -110,7 +110,7 @@ import { SeoService } from '../../services/seo.service';
 
             <p class="pd-price-note">
               <lucide-icon [img]="InfoIcon" [size]="14" [strokeWidth]="1.5"></lucide-icon>
-              <span>Indicative pricing shown in INR · Tap below to confirm stock &amp; order on WhatsApp.</span>
+              <span>Official pricing in INR · Tap below to confirm stock &amp; order directly on WhatsApp.</span>
             </p>
 
             <a

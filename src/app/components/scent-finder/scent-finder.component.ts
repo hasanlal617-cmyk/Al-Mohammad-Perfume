@@ -85,7 +85,7 @@ type StyleChoice = 'lavender' | 'gold' | 'minimal';
                 <p class="result-cat">{{ matchedProduct().category }} · {{ matchedProduct().sizes[0].label }}</p>
                 <p class="result-reason">{{ matchReason() }}</p>
 
-                <div class="result-price">{{ cart.formatInr(matchedProduct().priceInr) }} <span>(Indicative)</span></div>
+                <div class="result-price">{{ cart.formatInr(matchedProduct().priceInr) }} <span>(20ml EDP)</span></div>
 
                 <div class="result-actions">
                   <button type="button" class="btn btn--primary" (click)="addMatch()">
