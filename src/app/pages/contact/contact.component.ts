@@ -133,6 +133,11 @@ import { SeoService } from '../../services/seo.service';
       padding: 1.25rem;
       background-color: var(--color-ivory);
       border: 1px solid rgba(184, 149, 75, 0.2);
+      min-width: 0;
+    }
+
+    .info-item > div {
+      min-width: 0;
     }
 
     .info-icon {

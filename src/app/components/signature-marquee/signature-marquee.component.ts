@@ -23,6 +23,8 @@ import { BRAND_IDENTITY } from '../../data/catalog.data';
   styles: [`
     .marquee-band {
       position: relative;
+      width: 100%;
+      max-width: 100%;
       overflow: hidden;
       background-color: var(--color-black);
       color: var(--color-champagne);

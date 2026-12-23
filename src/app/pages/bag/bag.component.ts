@@ -215,6 +215,10 @@ import { SeoService } from '../../services/seo.service';
       align-items: start;
     }
 
+    .bag-layout > * {
+      min-width: 0;
+    }
+
     .bag-head {
       display: grid;
       grid-template-columns: 1fr 160px 120px;

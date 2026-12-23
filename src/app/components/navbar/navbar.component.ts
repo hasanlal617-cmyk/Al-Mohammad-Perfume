@@ -1,7 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, HostListener, OnInit, inject, signal } from '@angular/core';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
-import { LucideAngularModule, Menu, ShoppingBag, X } from 'lucide-angular';
 import { filter } from 'rxjs';
 import { BRAND_IDENTITY } from '../../data/catalog.data';
 import { CartService } from '../../services/cart.service';
@@ -9,7 +8,7 @@ import { CartService } from '../../services/cart.service';
 @Component({
   selector: 'app-navbar',
   standalone: true,
-  imports: [CommonModule, RouterLink, RouterLinkActive, LucideAngularModule],
+  imports: [CommonModule, RouterLink, RouterLinkActive],
   template: `
     <header
       class="nav-header"
@@ -44,7 +43,11 @@ import { CartService } from '../../services/cart.service';
             (click)="cart.toggleDrawer()"
             [attr.aria-label]="'Open shopping bag with ' + cart.totalCount() + ' items'"
           >
-            <lucide-icon [img]="ShoppingBagIcon" [size]="20" [strokeWidth]="1.5"></lucide-icon>
+            <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+              <path d="M3 6h18"></path>
+              <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
             @if (cart.totalCount() > 0) {
               <span class="nav-bag-btn__badge">{{ cart.totalCount() }}</span>
             }
@@ -57,7 +60,18 @@ import { CartService } from '../../services/cart.service';
             [attr.aria-label]="mobileMenuOpen() ? 'Close menu' : 'Open menu'"
             [attr.aria-expanded]="mobileMenuOpen()"
           >
-            <lucide-icon [img]="mobileMenuOpen() ? XIcon : MenuIcon" [size]="22" [strokeWidth]="1.5"></lucide-icon>
+            @if (mobileMenuOpen()) {
+              <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            } @else {
+              <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="4" y1="7" x2="20" y2="7"></line>
+                <line x1="4" y1="12" x2="20" y2="12"></line>
+                <line x1="4" y1="17" x2="20" y2="17"></line>
+              </svg>
+            }
           </button>
         </div>
       </div>
@@ -95,6 +109,8 @@ import { CartService } from '../../services/cart.service';
       top: 0;
       left: 0;
       right: 0;
+      width: 100%;
+      max-width: 100%;
       z-index: 100;
       height: var(--nav-height);
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0) 100%);
@@ -115,14 +131,16 @@ import { CartService } from '../../services/cart.service';
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 1.5rem;
+      gap: 0.75rem;
+      min-width: 0;
     }
 
     .nav-brand {
       display: inline-flex;
       align-items: center;
-      gap: 0.7rem;
-      flex-shrink: 0;
+      gap: 0.6rem;
+      flex-shrink: 1;
+      min-width: 0;
       animation: logoFadeIn 0.9s var(--ease-luxury) both;
     }
 
@@ -204,7 +222,9 @@ import { CartService } from '../../services/cart.service';
     .nav-actions {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.25rem;
+      flex-shrink: 0;
+      margin-left: auto;
     }
 
     .nav-bag-btn {
@@ -216,7 +236,15 @@ import { CartService } from '../../services/cart.service';
       justify-content: center;
       border-radius: 50%;
       color: var(--color-black);
+      flex-shrink: 0;
       transition: background-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .nav-bag-btn svg,
+    .nav-mobile-toggle svg {
+      display: block;
+      flex-shrink: 0;
+      stroke: currentColor;
     }
 
     .nav-bag-btn:hover {
@@ -265,11 +293,20 @@ import { CartService } from '../../services/cart.service';
       }
 
       .nav-brand__crest {
-        height: 38px;
+        height: 36px;
+        flex-shrink: 0;
       }
 
       .nav-brand__name {
-        font-size: 1.12rem;
+        font-size: 1.08rem;
+        white-space: nowrap;
+      }
+
+      .nav-bag-btn,
+      .nav-mobile-toggle {
+        width: 38px;
+        height: 38px;
+        color: var(--color-black);
       }
 
       .mobile-drawer {
@@ -372,10 +409,6 @@ export class NavbarComponent implements OnInit {
   private readonly router = inject(Router);
   readonly cart = inject(CartService);
   readonly brand = BRAND_IDENTITY;
-
-  readonly ShoppingBagIcon = ShoppingBag;
-  readonly MenuIcon = Menu;
-  readonly XIcon = X;
 
   readonly isScrolled = signal(false);
   readonly isHomePage = signal(true);

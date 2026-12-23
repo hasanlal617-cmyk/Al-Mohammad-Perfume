@@ -248,7 +248,7 @@ import { SeoService } from '../../services/seo.service';
 
     @media (max-width: 640px) {
       .craft-gallery {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 0.7rem;
       }
 
@@ -274,7 +274,7 @@ import { SeoService } from '../../services/seo.service';
       }
 
       .pillars-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 0.7rem;
       }
 

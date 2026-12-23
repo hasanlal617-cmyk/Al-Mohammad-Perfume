@@ -64,7 +64,7 @@ type SortKey = 'featured' | 'price-asc' | 'price-desc' | 'rating';
           </div>
 
           <div class="catalog-notice">
-            <span class="badge badge--demo">18 Official Perfumes · 20ml Eau de Parfum</span>
+            <span class="badge badge--demo">18 Perfumes · 20 / 50 / 100ml</span>
             <span class="result-count">{{ filteredProducts().length }} Creations</span>
           </div>
 
@@ -178,50 +178,68 @@ type SortKey = 'featured' | 'price-asc' | 'price-desc' | 'rating';
       .filter-bar {
         flex-direction: column;
         align-items: stretch;
-        gap: 0.85rem;
+        gap: 0.9rem;
+        padding-bottom: 1.25rem;
       }
 
       .filter-pills {
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        padding-bottom: 0.25rem;
-        margin: 0 -0.95rem;
-        padding-left: 0.95rem;
-        padding-right: 0.95rem;
-        scrollbar-width: none;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.5rem;
+        width: 100%;
       }
 
-      .filter-pills::-webkit-scrollbar {
-        display: none;
+      .filter-pills .pill-btn:first-child {
+        grid-column: 1 / -1;
       }
 
       .pill-btn {
-        flex-shrink: 0;
-        padding: 0.48rem 0.9rem;
-        font-size: 0.6rem;
+        width: 100%;
+        padding: 0.62rem 0.5rem;
+        font-size: 0.62rem;
+        letter-spacing: 0.13em;
+        text-align: center;
+        white-space: normal;
+        line-height: 1.25;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
       }
 
       .sort-wrap {
         width: 100%;
         justify-content: space-between;
+        padding: 0.58rem 0.85rem;
       }
 
       .sort-wrap select {
         flex: 1;
+        min-width: 0;
       }
 
       .catalog-notice {
         margin: 1rem 0 1.4rem;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0.45rem 0.6rem;
+      }
+
+      .catalog-notice .badge {
+        font-size: 0.54rem;
+        letter-spacing: 0.09em;
+        padding: 0.28rem 0.5rem;
       }
 
       .products-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 0.7rem;
       }
 
       .result-count {
-        margin-left: auto;
-        font-size: 0.64rem;
+        margin-left: 0;
+        font-size: 0.62rem;
+        letter-spacing: 0.13em;
+        white-space: nowrap;
       }
     }
   `],

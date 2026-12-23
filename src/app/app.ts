@@ -65,6 +65,9 @@ import { BRAND_IDENTITY } from './data/catalog.data';
   styles: [`
     .main-shell {
       min-height: 75vh;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
     }
 
     .scroll-progress {

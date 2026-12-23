@@ -236,6 +236,10 @@ import { SeoService } from '../../services/seo.service';
       align-items: start;
     }
 
+    .pd-grid > * {
+      min-width: 0;
+    }
+
     .pd-gallery-col {
       position: sticky;
       top: calc(var(--nav-height) + 1.5rem);
@@ -613,7 +617,7 @@ import { SeoService } from '../../services/seo.service';
       }
 
       .related-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 0.7rem;
       }
 
