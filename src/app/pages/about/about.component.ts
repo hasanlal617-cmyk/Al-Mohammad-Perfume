@@ -246,13 +246,61 @@ import { SeoService } from '../../services/seo.service';
       }
     }
 
-    @media (max-width: 600px) {
-      .craft-gallery,
-      .pillars-grid {
-        grid-template-columns: 1fr;
+    @media (max-width: 640px) {
+      .craft-gallery {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.7rem;
       }
+
+      .craft-gallery .craft-card:last-child {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: 0.44fr 0.56fr;
+        align-items: center;
+      }
+
+      .craft-card__info {
+        padding: 0.9rem 0.8rem;
+      }
+
+      .craft-card__info h3 {
+        font-size: 1.15rem;
+        margin-bottom: 0.3rem;
+      }
+
+      .craft-card__info p {
+        font-size: 0.76rem;
+        line-height: 1.5;
+      }
+
+      .pillars-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.7rem;
+      }
+
+      .pillar-item {
+        padding: 1.2rem 0.9rem;
+      }
+
+      .pillar-item h3 {
+        font-size: 1.12rem;
+      }
+
+      .pillar-item p {
+        font-size: 0.76rem;
+        line-height: 1.5;
+      }
+
+      .about-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.6rem;
+      }
+
       .about-actions .btn {
         width: 100%;
+        padding: 0.82rem 0.5rem;
+        font-size: 0.58rem;
       }
     }
   `],

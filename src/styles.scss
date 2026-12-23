@@ -31,7 +31,7 @@
   --container-max: 1320px;
   --container-narrow: 1080px;
   --nav-height: 84px;
-  --section-py: clamp(4.5rem, 8vw, 7.5rem);
+  --section-py: clamp(3.25rem, 7.5vw, 7rem);
 
   /* Elevation */
   --shadow-soft: 0 12px 40px rgba(23, 23, 23, 0.05);
@@ -123,7 +123,7 @@ button {
   width: 100%;
   max-width: var(--container-max);
   margin: 0 auto;
-  padding: 0 clamp(1.25rem, 4vw, 3rem);
+  padding: 0 clamp(0.95rem, 3.8vw, 3rem);
 }
 
 .container--narrow {
@@ -211,7 +211,7 @@ button {
 .section-header {
   text-align: center;
   max-width: 680px;
-  margin: 0 auto clamp(2.75rem, 5vw, 4.25rem);
+  margin: 0 auto clamp(2rem, 4.5vw, 4rem);
 }
 
 .section-header .heading-lg {
@@ -383,6 +383,47 @@ button {
 /* Subtle Global Reveal Base (GSAP enhances gracefully) */
 .reveal-ready {
   will-change: transform, opacity;
+}
+
+/* Mobile Global Refinements */
+@media (max-width: 640px) {
+  :root {
+    --nav-height: 68px;
+  }
+
+  .eyebrow {
+    font-size: 0.62rem;
+    letter-spacing: 0.22em;
+    gap: 0.5rem;
+  }
+
+  .eyebrow::before,
+  .eyebrow::after {
+    width: 16px;
+  }
+
+  .heading-xl {
+    font-size: clamp(2.2rem, 9.5vw, 3rem);
+  }
+
+  .heading-lg {
+    font-size: clamp(1.75rem, 7.2vw, 2.3rem);
+  }
+
+  .lead {
+    font-size: 0.92rem;
+    line-height: 1.7;
+  }
+
+  .btn {
+    padding: 0.85rem 1.4rem;
+    font-size: 0.66rem;
+    letter-spacing: 0.16em;
+  }
+
+  .page-hero {
+    padding: calc(var(--nav-height) + 2.25rem) 0 2.25rem;
+  }
 }
 
 /* Reduced Motion Respect */

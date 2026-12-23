@@ -113,13 +113,6 @@ import { CartService } from '../../services/cart.service';
       transform: scale(1.06);
     }
 
-    .product-card__badges {
-      position: absolute;
-      top: 0.9rem;
-      left: 0.9rem;
-      z-index: 2;
-    }
-
     .product-card__quick-add {
       position: absolute;
       left: 0.9rem;
@@ -210,13 +203,13 @@ import { CartService } from '../../services/cart.service';
 
     .product-card__footer {
       margin-top: auto;
-      padding-top: 1.15rem;
+      padding-top: 1rem;
       border-top: 1px solid var(--color-border-light);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.5rem;
-      margin-top: 1.1rem;
+      flex-wrap: wrap;
+      gap: 0.4rem;
     }
 
     .product-card__price {
@@ -245,6 +238,66 @@ import { CartService } from '../../services/cart.service';
       .product-card__quick-add {
         opacity: 1;
         transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .product-card__quick-add {
+        left: 0.45rem;
+        right: 0.45rem;
+        bottom: 0.45rem;
+        padding: 0.5rem 0.4rem;
+        font-size: 0.56rem;
+        letter-spacing: 0.12em;
+        gap: 0.3rem;
+      }
+
+      .product-card__body {
+        padding: 0.85rem 0.72rem 0.9rem;
+      }
+
+      .product-card__meta {
+        flex-wrap: wrap;
+        gap: 0.25rem;
+      }
+
+      .product-card__category {
+        font-size: 0.54rem;
+        letter-spacing: 0.12em;
+      }
+
+      .badge-best {
+        font-size: 0.48rem;
+        padding: 0.12rem 0.35rem;
+        letter-spacing: 0.1em;
+      }
+
+      .product-card__rating {
+        font-size: 0.66rem;
+      }
+
+      .product-card__title {
+        font-size: 1.12rem;
+        margin-top: 0.35rem;
+      }
+
+      .product-card__sub {
+        font-size: 0.68rem;
+        margin-bottom: 0.55rem;
+      }
+
+      .product-card__footer {
+        padding-top: 0.65rem;
+        gap: 0.3rem;
+      }
+
+      .product-card__price {
+        font-size: 0.86rem;
+      }
+
+      .product-card__link {
+        font-size: 0.56rem;
+        letter-spacing: 0.12em;
       }
     }
   `],

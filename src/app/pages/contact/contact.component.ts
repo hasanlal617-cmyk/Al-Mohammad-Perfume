@@ -187,6 +187,33 @@ import { SeoService } from '../../services/seo.service';
         grid-template-columns: 1fr;
       }
     }
+
+    @media (max-width: 640px) {
+      .info-list {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.7rem;
+      }
+
+      .info-item {
+        padding: 0.9rem 0.75rem;
+        flex-direction: column;
+        gap: 0.55rem;
+      }
+
+      .info-icon {
+        width: 34px;
+        height: 34px;
+      }
+
+      .info-item strong {
+        font-size: 0.8rem;
+      }
+
+      .info-sub {
+        font-size: 0.64rem;
+      }
+    }
   `],
 })
 export class ContactComponent implements OnInit, AfterViewInit, OnDestroy {

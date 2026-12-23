@@ -257,18 +257,51 @@ import { BRAND_IDENTITY, COLLECTIONS } from '../../data/catalog.data';
     }
 
     @media (max-width: 600px) {
+      .footer {
+        padding: 3rem 0 2rem;
+      }
+
       .footer-grid {
-        grid-template-columns: 1fr;
-        gap: 2.25rem;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem 1.25rem;
+      }
+
+      .footer-brand,
+      .footer-grid > .footer-col:last-child {
+        grid-column: 1 / -1;
+      }
+
+      .footer-brand {
+        text-align: center;
       }
 
       .footer-logo img {
-        height: 92px;
+        height: 86px;
+        margin: 0 auto;
+      }
+
+      .footer-desc {
+        margin: 1rem auto 0;
+      }
+
+      .footer-socials {
+        justify-content: center;
+      }
+
+      .footer-col a {
+        font-size: 0.84rem;
+      }
+
+      .footer-heading {
+        margin-bottom: 0.9rem;
+        font-size: 0.72rem;
       }
 
       .footer-legal {
         flex-direction: column;
-        align-items: flex-start;
+        align-items: center;
+        text-align: center;
+        gap: 0.4rem;
       }
     }
   `],

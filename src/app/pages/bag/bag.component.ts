@@ -409,9 +409,22 @@ import { SeoService } from '../../services/seo.service';
       }
       .bag-row {
         grid-template-columns: 1fr auto;
+        gap: 0.85rem;
+        padding: 1.25rem 0;
       }
       .bag-product {
         grid-column: 1 / -1;
+        gap: 0.9rem;
+      }
+      .bag-thumb {
+        width: 72px;
+        height: 90px;
+      }
+      .bag-product h3 {
+        font-size: 1.2rem;
+      }
+      .bag-summary {
+        padding: 1.5rem 1.2rem;
       }
     }
   `],

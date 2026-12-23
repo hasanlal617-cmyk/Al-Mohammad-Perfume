@@ -304,14 +304,51 @@ type StyleChoice = 'lavender' | 'gold' | 'minimal';
       }
     }
 
-    @media (max-width: 520px) {
-      .choice-grid,
+    @media (max-width: 600px) {
+      .finder-card {
+        padding: 1.5rem 1rem;
+      }
+
+      .choice-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.55rem;
+      }
+
       .choice-grid--3 {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .choice-grid--3 .choice-pill:last-child {
+        grid-column: 1 / -1;
+      }
+
+      .choice-pill {
+        padding: 0.85rem 0.75rem;
+      }
+
+      .choice-pill strong {
+        font-size: 1.02rem;
+      }
+
+      .choice-pill small {
+        font-size: 0.66rem;
+      }
+
+      .result-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.6rem;
       }
 
       .result-actions .btn {
         width: 100%;
+        padding: 0.82rem 0.5rem;
+        font-size: 0.58rem;
+      }
+
+      .reset-btn {
+        grid-column: 1 / -1;
+        justify-content: center;
       }
     }
   `],

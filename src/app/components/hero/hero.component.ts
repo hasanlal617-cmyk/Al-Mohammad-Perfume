@@ -422,17 +422,55 @@ import { AnimationService } from '../../services/animation.service';
     }
 
     @media (max-width: 600px) {
+      .hero {
+        padding-top: calc(var(--nav-height) + 1.5rem);
+        padding-bottom: 3.25rem;
+      }
+
+      .hero-grid {
+        gap: 2.25rem;
+      }
+
+      .hero-frame {
+        max-width: 290px;
+      }
+
       .hero-frame__accent {
         inset: -8px -8px 8px 8px;
       }
 
+      .hero-caption {
+        padding: 0.6rem 0.9rem;
+        gap: 0.65rem;
+        max-width: calc(100vw - 2rem);
+      }
+
+      .hero-caption__crest {
+        height: 28px;
+      }
+
+      .hero-caption__title {
+        font-size: 0.95rem;
+      }
+
       .hero-actions {
         width: 100%;
-        flex-direction: column;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.65rem;
       }
 
       .hero-actions .btn {
         width: 100%;
+        padding: 0.85rem 0.55rem;
+        font-size: 0.58rem;
+        letter-spacing: 0.12em;
+      }
+
+      .hero-meta {
+        margin-top: 1.75rem;
+        padding-top: 1rem;
+        gap: 0.5rem;
       }
     }
   `],

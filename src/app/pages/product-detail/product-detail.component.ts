@@ -502,8 +502,8 @@ import { SeoService } from '../../services/seo.service';
 
     .related-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.75rem;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
     }
 
     @media (max-width: 960px) {
@@ -517,27 +517,75 @@ import { SeoService } from '../../services/seo.service';
 
       .related-grid {
         grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
       }
     }
 
-    @media (max-width: 600px) {
-      .size-grid,
-      .notes-grid,
-      .related-grid {
+    @media (max-width: 640px) {
+      .size-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.5rem;
+      }
+
+      .size-btn {
+        padding: 0.7rem 0.35rem;
+      }
+
+      .size-btn strong {
+        font-size: 0.78rem;
+      }
+
+      .size-btn span {
+        font-size: 0.7rem;
+      }
+
+      .notes-grid {
         grid-template-columns: 1fr;
+        gap: 0.6rem;
+      }
+
+      .note-tier {
+        display: grid;
+        grid-template-columns: 92px 1fr;
+        align-items: baseline;
+        gap: 0.5rem;
+        padding: 0.75rem 0.85rem;
+      }
+
+      .note-label {
+        margin-bottom: 0;
+      }
+
+      .related-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.7rem;
       }
 
       .pd-buy-row {
-        flex-direction: column;
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 0.65rem;
       }
 
       .qty-control {
-        justify-content: space-between;
+        height: 48px;
+      }
+
+      .qty-control button {
+        width: 34px;
+      }
+
+      .pd-add-btn {
+        height: 48px;
+        padding: 0.75rem 0.65rem;
+        font-size: 0.62rem;
+        letter-spacing: 0.12em;
       }
 
       .spec-row {
-        grid-template-columns: 1fr;
-        gap: 0.2rem;
+        grid-template-columns: 120px 1fr;
+        gap: 0.6rem;
+        font-size: 0.8rem;
       }
     }
   `],
@@ -565,7 +613,7 @@ export class ProductDetailComponent implements OnInit, AfterViewInit, OnDestroy 
   readonly quantity = signal<number>(1);
 
   readonly relatedProducts = computed(() =>
-    PRODUCTS.filter((p) => p.id !== this.product().id).slice(0, 3)
+    PRODUCTS.filter((p) => p.id !== this.product().id).slice(0, 4)
   );
 
   ngOnInit(): void {

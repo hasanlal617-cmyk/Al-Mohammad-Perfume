@@ -165,10 +165,35 @@ import { SeoService } from '../../services/seo.service';
       }
     }
 
-    @media (max-width: 600px) {
-      .bs-grid {
-        grid-template-columns: 1fr;
+    @media (max-width: 640px) {
+      .bs-controls {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.85rem;
       }
+
+      .bs-tabs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.55rem;
+      }
+
+      .pill-btn {
+        padding: 0.52rem 0.45rem;
+        font-size: 0.58rem;
+        letter-spacing: 0.1em;
+        text-align: center;
+      }
+
+      .sort-wrap select {
+        width: 100%;
+      }
+
+      .bs-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.7rem;
+      }
+
       .bs-spotlight .btn {
         width: 100%;
       }

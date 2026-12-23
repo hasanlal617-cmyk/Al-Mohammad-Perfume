@@ -287,14 +287,46 @@ interface RitualChapter {
       }
 
       .ritual-nav {
-        flex-direction: row;
-        overflow-x: auto;
-        padding-bottom: 0.35rem;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.55rem;
       }
 
       .ritual-tab {
-        min-width: 220px;
+        padding: 0.9rem 0.65rem;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 0.25rem;
         transform: none !important;
+      }
+
+      .ritual-tab__bar {
+        top: auto;
+        right: 0;
+        width: 100%;
+        height: 2px;
+        transform: scaleX(0);
+        transform-origin: center;
+      }
+
+      .ritual-tab.is-active .ritual-tab__bar {
+        transform: scaleX(1);
+      }
+
+      .ritual-tab__roman {
+        font-size: 1.15rem;
+        min-width: auto;
+      }
+
+      .ritual-tab__text small {
+        font-size: 0.52rem;
+        letter-spacing: 0.14em;
+      }
+
+      .ritual-tab__text strong {
+        font-size: 0.92rem;
+        line-height: 1.18;
       }
     }
 
@@ -304,7 +336,12 @@ interface RitualChapter {
       }
 
       .ritual-media {
-        min-height: 310px;
+        min-height: auto;
+        aspect-ratio: 4 / 5;
+      }
+
+      .ritual-copy {
+        padding: 1.4rem 1.15rem 1.6rem;
       }
 
       .ritual-btn {

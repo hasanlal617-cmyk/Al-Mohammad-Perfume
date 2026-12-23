@@ -133,6 +133,27 @@ import { BRAND_IDENTITY } from '../../data/catalog.data';
       margin-top: 2.75rem;
     }
 
+    @media (hover: none) {
+      .ig-tile__overlay {
+        opacity: 1;
+        inset: auto 0 0 0;
+        flex-direction: row;
+        padding: 0.65rem 0.5rem;
+        gap: 0.35rem;
+        background: linear-gradient(180deg, rgba(23, 23, 23, 0), rgba(23, 23, 23, 0.72));
+      }
+
+      .ig-tile__overlay svg {
+        width: 14px;
+        height: 14px;
+        flex-shrink: 0;
+      }
+
+      .ig-tile__overlay span {
+        font-size: 0.85rem;
+      }
+    }
+
     @media (max-width: 900px) {
       .ig-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -141,7 +162,7 @@ import { BRAND_IDENTITY } from '../../data/catalog.data';
 
     @media (max-width: 520px) {
       .ig-grid {
-        gap: 0.75rem;
+        gap: 0.65rem;
       }
       .ig-cta .btn {
         width: 100%;

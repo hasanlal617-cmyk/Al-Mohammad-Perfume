@@ -174,13 +174,54 @@ type SortKey = 'featured' | 'price-asc' | 'price-desc' | 'rating';
       }
     }
 
-    @media (max-width: 600px) {
-      .products-grid {
-        grid-template-columns: 1fr;
+    @media (max-width: 640px) {
+      .filter-bar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.85rem;
       }
-      .result-count {
-        margin-left: 0;
+
+      .filter-pills {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 0.25rem;
+        margin: 0 -0.95rem;
+        padding-left: 0.95rem;
+        padding-right: 0.95rem;
+        scrollbar-width: none;
+      }
+
+      .filter-pills::-webkit-scrollbar {
+        display: none;
+      }
+
+      .pill-btn {
+        flex-shrink: 0;
+        padding: 0.48rem 0.9rem;
+        font-size: 0.6rem;
+      }
+
+      .sort-wrap {
         width: 100%;
+        justify-content: space-between;
+      }
+
+      .sort-wrap select {
+        flex: 1;
+      }
+
+      .catalog-notice {
+        margin: 1rem 0 1.4rem;
+      }
+
+      .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.7rem;
+      }
+
+      .result-count {
+        margin-left: auto;
+        font-size: 0.64rem;
       }
     }
   `],
