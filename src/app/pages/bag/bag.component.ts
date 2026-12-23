@@ -2,6 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Check, LucideAngularModule, Minus, Plus, ShoppingBag, Trash2 } from 'lucide-angular';
+import { BRAND_IDENTITY } from '../../data/catalog.data';
 import { CartService } from '../../services/cart.service';
 import { SeoService } from '../../services/seo.service';
 
@@ -146,6 +147,18 @@ import { SeoService } from '../../services/seo.service';
                 <p class="summary-note">
                   Frontend demonstration — no real payment gateway, database, or order processing is connected.
                 </p>
+
+                <a
+                  [href]="whatsAppBagUrl()"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn--whatsapp btn--full"
+                >
+                  <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                  </svg>
+                  Order Bag on WhatsApp
+                </a>
 
                 <button type="button" class="btn btn--primary btn--full" (click)="completeDemoCheckout()">
                   Request Demo Order Preview
@@ -394,6 +407,18 @@ import { SeoService } from '../../services/seo.service';
       width: 100%;
     }
 
+    .btn--whatsapp {
+      background-color: #1F7A4D;
+      border: 1px solid #1F7A4D;
+      color: var(--color-white);
+    }
+
+    .btn--whatsapp:hover {
+      background-color: #18623E;
+      border-color: #18623E;
+      transform: translateY(-2px);
+    }
+
     @media (max-width: 960px) {
       .bag-layout {
         grid-template-columns: 1fr;
@@ -440,6 +465,15 @@ export class BagComponent implements OnInit {
   readonly CheckIcon = Check;
 
   readonly orderConfirmed = signal(false);
+
+  whatsAppBagUrl(): string {
+    const lines = this.cart.items().map(
+      (i) => `• ${i.name} (${i.sizeLabel}) × ${i.quantity} = ${this.cart.formatInr(i.priceInr * i.quantity)}`
+    );
+    const total = this.cart.formatInr(this.cart.subtotalInr());
+    const msg = `Assalamu Alaikum AL-MOHAMMAD PERFUME, I would like to order:\n\n${lines.join('\n')}\n\nEstimated Total: ${total}\nPlease confirm availability and delivery.`;
+    return `https://wa.me/${BRAND_IDENTITY.whatsappNumber}?text=${encodeURIComponent(msg)}`;
+  }
 
   ngOnInit(): void {
     this.seo.updateMeta('Shopping Bag', 'Review your AL-MOHAMMAD PERFUME selections.');

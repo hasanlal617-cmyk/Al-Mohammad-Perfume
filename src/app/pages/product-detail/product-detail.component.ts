@@ -4,7 +4,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { ArrowLeft, Info, LucideAngularModule, Minus, Plus, ShieldCheck, ShoppingBag, Star } from 'lucide-angular';
 import { ProductCardComponent } from '../../components/product-card/product-card.component';
 import { ProductGalleryComponent } from '../../components/product-gallery/product-gallery.component';
-import { PRODUCTS } from '../../data/catalog.data';
+import { BRAND_IDENTITY, PRODUCTS } from '../../data/catalog.data';
 import { Product, ProductSize } from '../../models/product.model';
 import { AnimationService } from '../../services/animation.service';
 import { CartService } from '../../services/cart.service';
@@ -110,34 +110,54 @@ import { SeoService } from '../../services/seo.service';
 
             <p class="pd-price-note">
               <lucide-icon [img]="InfoIcon" [size]="14" [strokeWidth]="1.5"></lucide-icon>
-              <span>Indicative demo pricing shown in INR. No online payment is processed on this preview.</span>
+              <span>Indicative pricing shown in INR · Tap below to confirm stock &amp; order on WhatsApp.</span>
             </p>
 
-            <!-- Fragrance Notes Pyramid (Honest Placeholders) -->
+            <a
+              [href]="whatsAppOrderUrl()"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--whatsapp pd-wa-btn"
+            >
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+              </svg>
+              Order on WhatsApp · {{ brand.whatsappDisplay }}
+            </a>
+
+            <!-- Fragrance Notes Pyramid -->
             <div class="notes-card">
               <div class="notes-head">
                 <h2 class="notes-title">Olfactory Pyramid</h2>
-                <span class="badge badge--demo">Awaiting Verification</span>
+                <span class="badge badge--verified">Eau de Parfum</span>
               </div>
 
               <div class="notes-grid">
                 <div class="note-tier">
                   <span class="note-label">Top Notes</span>
-                  <p>{{ product().notes.top.join(', ') }}</p>
+                  <ul class="note-list">
+                    @for (note of product().notes.top; track note) {
+                      <li>{{ note }}</li>
+                    }
+                  </ul>
                 </div>
                 <div class="note-tier">
                   <span class="note-label">Heart Notes</span>
-                  <p>{{ product().notes.heart.join(', ') }}</p>
+                  <ul class="note-list">
+                    @for (note of product().notes.heart; track note) {
+                      <li>{{ note }}</li>
+                    }
+                  </ul>
                 </div>
                 <div class="note-tier">
                   <span class="note-label">Base Notes</span>
-                  <p>{{ product().notes.base.join(', ') }}</p>
+                  <ul class="note-list">
+                    @for (note of product().notes.base; track note) {
+                      <li>{{ note }}</li>
+                    }
+                  </ul>
                 </div>
               </div>
-
-              @if (product().notes.noteDisclaimer) {
-                <p class="notes-disclaimer">{{ product().notes.noteDisclaimer }}</p>
-              }
             </div>
 
             <!-- Specifications -->
@@ -402,8 +422,24 @@ import { SeoService } from '../../services/seo.service';
       color: var(--color-subtle);
     }
 
+    .pd-wa-btn {
+      width: 100%;
+      height: 50px;
+      margin-top: 1rem;
+      background-color: #1F7A4D;
+      border: 1px solid #1F7A4D;
+      color: var(--color-white);
+    }
+
+    .pd-wa-btn:hover {
+      background-color: #18623E;
+      border-color: #18623E;
+      box-shadow: 0 10px 26px rgba(31, 122, 77, 0.25);
+      transform: translateY(-2px);
+    }
+
     .notes-card {
-      margin-top: 2.5rem;
+      margin-top: 2.25rem;
       padding: 1.75rem;
       background-color: var(--color-lavender-soft);
       border: 1px solid rgba(123, 96, 150, 0.22);
@@ -427,36 +463,40 @@ import { SeoService } from '../../services/seo.service';
     .notes-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 1.25rem;
+      gap: 1.1rem;
     }
 
     .note-tier {
-      background-color: rgba(255, 255, 255, 0.75);
-      border: 1px solid rgba(184, 149, 75, 0.18);
-      padding: 1rem;
+      background-color: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(184, 149, 75, 0.25);
+      padding: 1.1rem 1rem;
     }
 
     .note-label {
       display: block;
       font-size: 0.62rem;
-      font-weight: 500;
+      font-weight: 600;
       letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--color-gold-dark);
-      margin-bottom: 0.45rem;
+      margin-bottom: 0.55rem;
     }
 
-    .note-tier p {
-      font-size: 0.82rem;
-      color: var(--color-muted);
-      font-style: italic;
+    .note-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      padding: 0;
+      margin: 0;
     }
 
-    .notes-disclaimer {
-      margin-top: 1rem;
-      font-size: 0.75rem;
-      color: #533A6E;
-      line-height: 1.6;
+    .note-list li {
+      font-family: var(--font-serif);
+      font-size: 1.06rem;
+      font-weight: 500;
+      color: var(--color-charcoal);
+      line-height: 1.35;
     }
 
     .specs-list {
@@ -552,6 +592,22 @@ import { SeoService } from '../../services/seo.service';
         padding: 0.75rem 0.85rem;
       }
 
+      .note-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 0.2rem 0.6rem;
+      }
+
+      .note-list li {
+        font-size: 0.96rem;
+      }
+
+      .note-list li:not(:last-child)::after {
+        content: '·';
+        margin-left: 0.6rem;
+        color: var(--color-gold);
+      }
+
       .note-label {
         margin-bottom: 0;
       }
@@ -608,9 +664,19 @@ export class ProductDetailComponent implements OnInit, AfterViewInit, OnDestroy 
   readonly ShieldIcon = ShieldCheck;
   readonly InfoIcon = Info;
 
+  readonly brand = BRAND_IDENTITY;
   readonly product = signal<Product>(PRODUCTS[0]);
   readonly selectedSize = signal<ProductSize>(PRODUCTS[0].sizes[0]);
   readonly quantity = signal<number>(1);
+
+  readonly whatsAppOrderUrl = computed(() => {
+    const p = this.product();
+    const s = this.selectedSize();
+    const q = this.quantity();
+    const total = this.cart.formatInr(s.priceInr * q);
+    const msg = `Assalamu Alaikum AL-MOHAMMAD PERFUME, I would like to order:\n\n• Perfume: ${p.name}\n• Size: ${s.label}\n• Quantity: ${q}\n• Est. Price: ${total}\n\nPlease confirm availability and delivery details.`;
+    return `https://wa.me/${this.brand.whatsappNumber}?text=${encodeURIComponent(msg)}`;
+  });
 
   readonly relatedProducts = computed(() =>
     PRODUCTS.filter((p) => p.id !== this.product().id).slice(0, 4)

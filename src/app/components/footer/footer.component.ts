@@ -77,16 +77,14 @@ import { BRAND_IDENTITY, COLLECTIONS } from '../../data/catalog.data';
                 </a>
               </li>
               <li>
-                <span class="label">WhatsApp</span>
-                <span>{{ brand.whatsappDisplay }}</span>
+                <span class="label">WhatsApp (Official)</span>
+                <a [href]="brand.whatsappUrl" target="_blank" rel="noopener noreferrer" class="ig-footer-link">
+                  {{ brand.whatsappDisplay }}
+                </a>
               </li>
               <li>
                 <span class="label">Email</span>
                 <span>{{ brand.contactEmailPlaceholder }}</span>
-              </li>
-              <li>
-                <span class="label">Note</span>
-                <span class="placeholder-note">Placeholder contact fields — update with verified business details before publishing.</span>
               </li>
             </ul>
           </div>

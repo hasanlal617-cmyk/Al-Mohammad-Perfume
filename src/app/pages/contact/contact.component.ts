@@ -34,20 +34,25 @@ import { SeoService } from '../../services/seo.service';
               <span class="eyebrow eyebrow--left">Direct Channels</span>
               <h2 class="heading-md info-title">We’d Love to Hear From You</h2>
               <p class="info-lead">
-                Replace the placeholder details below with your verified business phone, email, Instagram, and showroom address prior to publishing live.
+                Reach us directly on WhatsApp or Instagram for perfume orders, gifting consultations, and availability — or send a message using the form.
               </p>
 
               <div class="info-list">
-                <div class="info-item">
+                <a
+                  [href]="brand.whatsappUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="info-item info-item--link"
+                >
                   <span class="info-icon">
                     <lucide-icon [img]="PhoneIcon" [size]="18" [strokeWidth]="1.5"></lucide-icon>
                   </span>
                   <div>
-                    <span class="info-label">WhatsApp / Concierge</span>
+                    <span class="info-label">WhatsApp · Official</span>
                     <strong>{{ brand.whatsappDisplay }}</strong>
-                    <span class="info-sub">Placeholder — update before launch</span>
+                    <span class="info-sub info-sub--verified">Tap to chat &amp; order on WhatsApp →</span>
                   </div>
-                </div>
+                </a>
 
                 <div class="info-item">
                   <span class="info-icon">

@@ -31,21 +31,36 @@ import { BRAND_IDENTITY } from './data/catalog.data';
     <app-footer />
     <app-bag-drawer />
 
-    <!-- Floating Verified Instagram Pill -->
-    <a
-      [href]="brand.instagramUrl"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="float-ig"
-      [attr.aria-label]="'Follow ' + brand.instagramHandle + ' on Instagram'"
-    >
-      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-      </svg>
-      <span>{{ brand.instagramHandle }}</span>
-    </a>
+    <!-- Floating Social Stack: WhatsApp & Verified Instagram -->
+    <div class="float-actions">
+      <a
+        [href]="whatsAppQuickUrl"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="float-wa"
+        [attr.aria-label]="'Chat on WhatsApp ' + brand.whatsappDisplay"
+      >
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+        </svg>
+        <span>WhatsApp</span>
+      </a>
+
+      <a
+        [href]="brand.instagramUrl"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="float-ig"
+        [attr.aria-label]="'Follow ' + brand.instagramHandle + ' on Instagram'"
+      >
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+        </svg>
+        <span>{{ brand.instagramHandle }}</span>
+      </a>
+    </div>
   `,
   styles: [`
     .main-shell {
@@ -63,26 +78,50 @@ import { BRAND_IDENTITY } from './data/catalog.data';
       pointer-events: none;
     }
 
-    .float-ig {
+    .float-actions {
       position: fixed;
       right: 1.4rem;
       bottom: 1.4rem;
       z-index: 90;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.65rem;
+    }
+
+    .float-wa,
+    .float-ig {
       display: inline-flex;
       align-items: center;
       gap: 0.55rem;
-      padding: 0.7rem 1.05rem;
+      padding: 0.68rem 1.05rem;
       border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      transition: transform var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .float-wa {
+      background-color: #1F7A4D;
+      border: 1px solid #1F7A4D;
+      color: var(--color-white);
+      box-shadow: 0 10px 28px rgba(31, 122, 77, 0.3);
+    }
+
+    .float-wa:hover {
+      background-color: #18623E;
+      transform: translateY(-3px);
+      box-shadow: 0 14px 32px rgba(31, 122, 77, 0.4);
+    }
+
+    .float-ig {
       background-color: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border: 1px solid rgba(184, 149, 75, 0.45);
       color: var(--color-gold-dark);
       box-shadow: 0 10px 30px rgba(23, 23, 23, 0.1);
-      font-size: 0.68rem;
-      font-weight: 500;
-      letter-spacing: 0.08em;
-      transition: transform var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast), box-shadow var(--transition-fast);
     }
 
     .float-ig:hover {
@@ -94,12 +133,18 @@ import { BRAND_IDENTITY } from './data/catalog.data';
     }
 
     @media (max-width: 600px) {
-      .float-ig {
-        right: 1rem;
-        bottom: 1rem;
-        padding: 0.75rem;
+      .float-actions {
+        right: 0.9rem;
+        bottom: 0.9rem;
+        gap: 0.55rem;
       }
 
+      .float-wa,
+      .float-ig {
+        padding: 0.72rem;
+      }
+
+      .float-wa span,
       .float-ig span {
         display: none;
       }
@@ -109,6 +154,7 @@ import { BRAND_IDENTITY } from './data/catalog.data';
 export class App {
   readonly brand = BRAND_IDENTITY;
   readonly scrollProgress = signal(0);
+  readonly whatsAppQuickUrl = `https://wa.me/${BRAND_IDENTITY.whatsappNumber}?text=${encodeURIComponent('Assalamu Alaikum AL-MOHAMMAD PERFUME, I would like to inquire about your perfume collection.')}`;
 
   @HostListener('window:scroll')
   onScroll(): void {

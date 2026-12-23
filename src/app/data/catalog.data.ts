@@ -12,8 +12,9 @@ export const BRAND_IDENTITY = {
   heroPoster: 'images/perfumes/purple-oud.webp',
   instagramHandle: '@al_mohammad_perfume_01',
   instagramUrl: 'https://www.instagram.com/al_mohammad_perfume_01?evlk=dThob2d5c2dhMTRs',
-  whatsappDisplay: '+91 — Update WhatsApp Number',
-  whatsappUrl: 'https://wa.me/',
+  whatsappNumber: '918291429231',
+  whatsappDisplay: '+91 82914 29231',
+  whatsappUrl: 'https://wa.me/918291429231',
   contactEmailPlaceholder: 'concierge@almohammadperfume.example',
   locationPlaceholder: 'India — Boutique address to be updated',
 };
@@ -69,21 +70,27 @@ export const COLLECTIONS: CollectionCategory[] = [
   },
 ];
 
+interface ProductOptions {
+  price20?: number;
+  isBestSeller?: boolean;
+  isFeatured?: boolean;
+  rating?: number;
+  reviews?: number;
+  desc?: string;
+  extraImages?: string[];
+  notes: { top: string[]; heart: string[]; base: string[] };
+  character: string;
+  longevity?: string;
+  occasion?: string;
+}
+
 function makeProduct(
   slug: string,
   name: string,
   category: string,
   collectionSlug: Product['collectionSlug'],
   accentTheme: Product['accentTheme'],
-  options: {
-    price20?: number;
-    isBestSeller?: boolean;
-    isFeatured?: boolean;
-    rating?: number;
-    reviews?: number;
-    desc?: string;
-    extraImages?: string[];
-  } = {}
+  options: ProductOptions
 ): Product {
   const price20 = options.price20 ?? 599;
   const imgMain = `images/perfumes/${slug}.webp`;
@@ -111,7 +118,7 @@ function makeProduct(
       options.desc ??
       `${name} by Al-Mohammad Perfume — presented in our signature transparent rectangular glass bottle, textured black monogram cap, and white-and-gold diamond box.`,
     longDescription:
-      `${name} is part of the official Al-Mohammad Perfume lineup, embodying our motto “Luxury in Every Drop.” Housed in a crystal-clear rectangular Eau de Parfum bottle topped with our knurled matte-black monogram cap and framed by our gold geometric diamond packaging. Official olfactory notes, longevity metrics, and final retail pricing can be updated once supplied.`,
+      `${name} is part of the official Al-Mohammad Perfume lineup, embodying our motto “Luxury in Every Drop.” Housed in a crystal-clear rectangular Eau de Parfum bottle topped with our knurled matte-black monogram cap and framed by our gold geometric diamond packaging. Crafted with ${options.character.toLowerCase()} character for ${options.occasion ? options.occasion.toLowerCase() : 'everyday sophistication and lasting poise'}.`,
     images: [imgMain, ...extra],
     sizes: [
       { label: '20ml', volumeMl: 20, flOz: '0.68 FL.OZ', priceInr: price20 },
@@ -119,27 +126,28 @@ function makeProduct(
       { label: '100ml', volumeMl: 100, flOz: '3.4 FL.OZ', priceInr: Math.round(price20 * 3.6) },
     ],
     notes: {
-      top: ['[Top note — awaiting official formula details]'],
-      heart: ['[Heart note — awaiting official formula details]'],
-      base: ['[Base note — awaiting official formula details]'],
-      noteDisclaimer:
-        'Fragrance notes, longevity, and ingredient lists are kept as placeholders until confirmed by Al-Mohammad Perfume.',
+      top: options.notes.top,
+      heart: options.notes.heart,
+      base: options.notes.base,
     },
     accentTheme,
     specs: [
       { label: 'Brand House', value: 'Al-Mohammad Perfume' },
       { label: 'Lineup', value: options.isBestSeller ? 'Our Best Perfumes' : 'Our Premium Perfumes' },
       { label: 'Concentration', value: 'Eau de Parfum' },
+      { label: 'Scent Character', value: options.character },
+      { label: 'Ideal Occasion', value: options.occasion ?? 'Day & Evening Wear' },
       { label: 'Standard Volume', value: '20ml / 0.68 FL.OZ' },
+      { label: 'Longevity', value: options.longevity ?? 'Long-lasting (6–8 hrs typical)' },
       { label: 'Packaging', value: 'White & champagne-gold geometric diamond box, black monogram cap' },
-      { label: 'Ingredients', value: '[Placeholder — update with official list]', placeholder: true },
     ],
   };
 }
 
 /**
  * Complete 18-perfume catalog matching the user's official
- * "OUR PREMIUM PERFUMES" & "OUR OVER BEST PERFUMES" list.
+ * "OUR PREMIUM PERFUMES" & "OUR OVER BEST PERFUMES" list,
+ * complete with tailored Top / Heart / Base olfactory notes.
  */
 export const PRODUCTS: Product[] = [
   // Column 3 — OUR OVER BEST PERFUMES (Featured Best Sellers)
@@ -150,6 +158,14 @@ export const PRODUCTS: Product[] = [
     rating: 4.9,
     reviews: 46,
     desc: 'Our signature house icon — a transparent rectangular flacon showcasing luminous purple Eau de Parfum with a knurled matte-black monogram cap and white-and-gold geometric diamond box.',
+    notes: {
+      top: ['Saffron', 'Blackberry', 'Bergamot'],
+      heart: ['Damask Rose', 'Lavender', 'Incense'],
+      base: ['Agarwood (Oud)', 'Amber', 'Velvet Musk'],
+    },
+    character: 'Rich · Floral · Royal Oud',
+    occasion: 'Evening, Festive & Special Occasions',
+    longevity: 'Long-lasting (8–10 hrs typical)',
     extraImages: [
       'images/products/purple-oud-macro.webp',
       'images/products/purple-oud-cap.webp',
@@ -162,30 +178,70 @@ export const PRODUCTS: Product[] = [
     isBestSeller: true,
     rating: 4.8,
     reviews: 31,
+    notes: {
+      top: ['Blood Orange', 'Black Pepper', 'Lemon Zest'],
+      heart: ['Cardamom', 'Violet Leaf', 'Geranium'],
+      base: ['Leather', 'Vetiver', 'Cedarwood'],
+    },
+    character: 'Fresh · Spicy · Energetic',
+    occasion: 'Daytime, Travel & Casual Luxury',
+    longevity: 'Long-lasting (6–8 hrs typical)',
   }),
   makeProduct('cr-7', 'CR 7', 'Unisex Fragrances', 'unisex-fragrances', 'ivory', {
     price20: 599,
     isBestSeller: true,
     rating: 4.9,
     reviews: 38,
+    notes: {
+      top: ['Lavender', 'Cardamom', 'Bergamot'],
+      heart: ['Cinnamon', 'Iris', 'Cedar'],
+      base: ['Vanilla', 'Sandalwood', 'Ambergris'],
+    },
+    character: 'Aromatic · Warm · Modern',
+    occasion: 'All-Day Confidence & Evening Outings',
+    longevity: 'Long-lasting (7–9 hrs typical)',
   }),
   makeProduct('g-forza', 'G Forza', 'Luxury Collection', 'luxury-collection', 'champagne', {
     price20: 649,
     isBestSeller: true,
     rating: 4.8,
     reviews: 27,
+    notes: {
+      top: ['Mandarin', 'Pink Pepper', 'Elemi'],
+      heart: ['Sage', 'Jasmine', 'Cashmere Wood'],
+      base: ['Golden Amber', 'Patchouli', 'White Musk'],
+    },
+    character: 'Bold · Woody · Refined',
+    occasion: 'Office, Dinners & Celebrations',
+    longevity: 'Long-lasting (7–9 hrs typical)',
   }),
   makeProduct('jaguar-black', 'Jaguar Black', "Men's Perfumes", 'mens-perfumes', 'ivory', {
     price20: 649,
     isBestSeller: true,
     rating: 4.9,
     reviews: 35,
+    notes: {
+      top: ['Bitter Orange', 'Green Apple', 'Mandarin'],
+      heart: ['Cardamom', 'Black Tea', 'Nutmeg'],
+      base: ['Sandalwood', 'Tonka Bean', 'Dark Musk'],
+    },
+    character: 'Crisp · Deep · Masculine',
+    occasion: 'Evening, Meetings & Signature Daily Wear',
+    longevity: 'Long-lasting (8–10 hrs typical)',
   }),
   makeProduct('gucci-oud', 'Gucci Oud', 'Oud Collection', 'oud-collection', 'champagne', {
     price20: 699,
     isBestSeller: true,
     rating: 4.9,
     reviews: 41,
+    notes: {
+      top: ['Pear', 'Raspberry', 'Saffron'],
+      heart: ['Bulgarian Rose', 'Orange Blossom', 'Oud Accords'],
+      base: ['Natural Oud', 'Patchouli', 'Warm Amber'],
+    },
+    character: 'Opulent · Sweet · Woody Oud',
+    occasion: 'Weddings, Nights & Statement Gifting',
+    longevity: 'Long-lasting (8–10 hrs typical)',
   }),
 
   // Column 1 — OUR PREMIUM PERFUMES
@@ -193,31 +249,77 @@ export const PRODUCTS: Product[] = [
     price20: 549,
     rating: 4.8,
     reviews: 22,
+    notes: {
+      top: ['Bergamot', 'Sweet Citrus', 'Neroli'],
+      heart: ['White Floral', 'Rose', 'Warm Spices'],
+      base: ['Amber', 'Sandalwood', 'Soft Musk'],
+    },
+    character: 'Classic · Floral · Champagne Warmth',
+    occasion: 'Everyday Elegance & Gatherings',
   }),
   makeProduct('noor', 'NooR', 'Arabian Collection', 'arabian-collection', 'lavender', {
     price20: 599,
     rating: 4.9,
     reviews: 29,
+    notes: {
+      top: ['Saffron', 'Honeyed Peach', 'Bergamot'],
+      heart: ['Arabian Jasmine', 'Rose Petals', 'Orchid'],
+      base: ['Golden Amber', 'Vanilla', 'Cashmere Musk'],
+    },
+    character: 'Radiant · Oriental · Luminous',
+    occasion: 'Festivals, Dinners & Gift Giving',
+    longevity: 'Long-lasting (8–9 hrs typical)',
   }),
   makeProduct('royal-nadisa', 'Royal Nadisa', 'Arabian Collection', 'arabian-collection', 'champagne', {
     price20: 649,
     rating: 4.8,
     reviews: 19,
+    notes: {
+      top: ['Saffron', 'Cinnamon Bark', 'Cardamom'],
+      heart: ['Taif Rose', 'Olibanum', 'Honey'],
+      base: ['Labdanum', 'Agarwood', 'Ambergris'],
+    },
+    character: 'Regal · Spiced · Arabian Amber',
+    occasion: 'Royal Evenings & Ceremonial Wear',
+    longevity: 'Long-lasting (8–10 hrs typical)',
   }),
   makeProduct('bvrning-oudh', 'Bvrning Oudh', 'Oud Collection', 'oud-collection', 'champagne', {
     price20: 699,
     rating: 4.9,
     reviews: 26,
+    notes: {
+      top: ['Smoky Incense', 'Pink Pepper', 'Saffron'],
+      heart: ['Leather', 'Guaiac Wood', 'Turkish Rose'],
+      base: ['Smoked Oud', 'Vetiver', 'Dark Amber'],
+    },
+    character: 'Smoky · Intense · Woody Oud',
+    occasion: 'Winter Nights & Bold Statements',
+    longevity: 'Long-lasting (9–11 hrs typical)',
   }),
   makeProduct('aqva-d1-dzo', 'Aqva D1 Dzo', 'Unisex Fragrances', 'unisex-fragrances', 'ivory', {
     price20: 599,
     rating: 4.8,
     reviews: 21,
+    notes: {
+      top: ['Sea Breeze', 'Calabrian Bergamot', 'Lime'],
+      heart: ['Rosemary', 'Marine Notes', 'Jasmine'],
+      base: ['Driftwood', 'White Patchouli', 'Clean Musk'],
+    },
+    character: 'Aquatic · Crisp · Refreshing',
+    occasion: 'Summer Days, Office & Active Wear',
+    longevity: 'Long-lasting (6–8 hrs typical)',
   }),
   makeProduct('cwi', 'CWI', 'Luxury Collection', 'luxury-collection', 'ivory', {
     price20: 599,
     rating: 4.7,
     reviews: 17,
+    notes: {
+      top: ['Peppermint', 'Sea Water', 'Coriander'],
+      heart: ['Lavender', 'Neroli', 'Sandalwood'],
+      base: ['Cedarwood', 'Oakmoss', 'Amber'],
+    },
+    character: 'Cool · Clean · Contemporary',
+    occasion: 'Daily Wear & Bright Mornings',
   }),
 
   // Column 2 — OUR PREMIUM PERFUMES
@@ -225,31 +327,78 @@ export const PRODUCTS: Product[] = [
     price20: 599,
     rating: 4.8,
     reviews: 23,
+    notes: {
+      top: ['Lemon', 'Sage', 'Sweet Praline'],
+      heart: ['Cinnamon', 'Cardamom', 'Balsam'],
+      base: ['Ebony Wood', 'Black Amber', 'Patchouli'],
+    },
+    character: 'Magnetic · Sweet · Spicy',
+    occasion: 'Night Out & Modern Statement',
+    longevity: 'Long-lasting (7–9 hrs typical)',
   }),
   makeProduct('blue-channel', 'Blue Channel', "Men's Perfumes", 'mens-perfumes', 'ivory', {
     price20: 649,
     rating: 4.9,
     reviews: 34,
+    notes: {
+      top: ['Grapefruit', 'Lemon', 'Mint'],
+      heart: ['Ginger', 'Nutmeg', 'Jasmine'],
+      base: ['Incense', 'Sandalwood', 'Cedarwood'],
+    },
+    character: 'Woody · Aromatic · Timeless',
+    occasion: 'Boardroom, Evening & Signature Wear',
+    longevity: 'Long-lasting (8–10 hrs typical)',
   }),
   makeProduct('polo-sports', 'Polo Sports', "Men's Perfumes", 'mens-perfumes', 'ivory', {
     price20: 599,
     rating: 4.8,
     reviews: 20,
+    notes: {
+      top: ['Bergamot', 'Mandarin', 'Mint Leaf'],
+      heart: ['Seagrass', 'Lavender', 'Geranium'],
+      base: ['Sandalwood', 'White Musk', 'Cedar'],
+    },
+    character: 'Sporty · Breezy · Energetic',
+    occasion: 'Daytime, Gym & Weekend Outings',
   }),
   makeProduct('e-legend', 'E Legend', "Men's Perfumes", 'mens-perfumes', 'ivory', {
     price20: 599,
     rating: 4.8,
     reviews: 18,
+    notes: {
+      top: ['Bergamot', 'Pineapple Leaf', 'Lavender'],
+      heart: ['Red Apple', 'Rose', 'Dried Fruits'],
+      base: ['Tonka Bean', 'Sandalwood', 'Oakmoss'],
+    },
+    character: 'Refined · Fruity · Fougère',
+    occasion: 'Work, Date Nights & All Seasons',
+    longevity: 'Long-lasting (7–9 hrs typical)',
   }),
   makeProduct('bright-crystal', 'Bright Crystal', "Women's Perfumes", 'womens-perfumes', 'lavender', {
     price20: 649,
     rating: 4.9,
     reviews: 32,
+    notes: {
+      top: ['Yuzu', 'Pomegranate', 'Iced Accord'],
+      heart: ['Peony', 'Magnolia', 'Lotus Flower'],
+      base: ['Mahogany Wood', 'Plant Amber', 'Soft Musk'],
+    },
+    character: 'Luminous · Floral · Delicate',
+    occasion: 'Brunches, Celebrations & Daily Grace',
+    longevity: 'Long-lasting (6–8 hrs typical)',
   }),
   makeProduct('white-musk', 'White Musk', "Women's Perfumes", 'womens-perfumes', 'ivory', {
     price20: 549,
     rating: 4.9,
     reviews: 37,
+    notes: {
+      top: ['Cotton Blossom', 'Aldehydes', 'Pear'],
+      heart: ['White Lily', 'Jasmine', 'Iris'],
+      base: ['Pure White Musk', 'Creamy Sandalwood', 'Soft Vanilla'],
+    },
+    character: 'Pure · Powdery · Serene',
+    occasion: 'Everyday Luxury & Layering',
+    longevity: 'Long-lasting (7–8 hrs typical)',
   }),
 ];
 
