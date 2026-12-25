@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, HostListener, OnInit, inject, signal } from '@angular/core';
+import { Component, NgZone, OnDestroy, OnInit, inject, signal } from '@angular/core';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { filter } from 'rxjs';
 import { BRAND_IDENTITY } from '../../data/catalog.data';
@@ -405,14 +405,22 @@ import { CartService } from '../../services/cart.service';
     }
   `],
 })
-export class NavbarComponent implements OnInit {
+export class NavbarComponent implements OnInit, OnDestroy {
   private readonly router = inject(Router);
+  private readonly zone = inject(NgZone);
   readonly cart = inject(CartService);
   readonly brand = BRAND_IDENTITY;
 
   readonly isScrolled = signal(false);
   readonly isHomePage = signal(true);
   readonly mobileMenuOpen = signal(false);
+
+  private readonly onScrollBound = () => {
+    const next = window.scrollY > 40;
+    if (next !== this.isScrolled()) {
+      this.zone.run(() => this.isScrolled.set(next));
+    }
+  };
 
   ngOnInit(): void {
     this.isHomePage.set(this.router.url === '/' || this.router.url.startsWith('/#'));
@@ -422,12 +430,18 @@ export class NavbarComponent implements OnInit {
         this.isHomePage.set(e.urlAfterRedirects === '/');
         this.closeMobileMenu();
       });
+
+    if (typeof window !== 'undefined') {
+      this.zone.runOutsideAngular(() => {
+        window.addEventListener('scroll', this.onScrollBound, { passive: true });
+        this.onScrollBound();
+      });
+    }
   }
 
-  @HostListener('window:scroll')
-  onScroll(): void {
+  ngOnDestroy(): void {
     if (typeof window !== 'undefined') {
-      this.isScrolled.set(window.scrollY > 40);
+      window.removeEventListener('scroll', this.onScrollBound);
     }
   }
 

@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, HostListener, signal } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, NgZone, OnDestroy, ViewChild, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { BagDrawerComponent } from './components/bag-drawer/bag-drawer.component';
 import { FooterComponent } from './components/footer/footer.component';
@@ -22,7 +22,7 @@ import { BRAND_IDENTITY } from './data/catalog.data';
     <app-intro-curtain />
 
     <!-- Subtle Champagne-Gold Scroll Progress Hairline -->
-    <div class="scroll-progress" [style.width.%]="scrollProgress()" aria-hidden="true"></div>
+    <div #progressBar class="scroll-progress" aria-hidden="true"></div>
 
     <app-navbar />
     <main class="main-shell">
@@ -74,10 +74,12 @@ import { BRAND_IDENTITY } from './data/catalog.data';
       position: fixed;
       top: 0;
       left: 0;
+      width: 100%;
       height: 2px;
       z-index: 150;
       background: linear-gradient(90deg, var(--color-champagne), var(--color-gold-dark), #7B6096);
-      transition: width 0.08s linear;
+      transform-origin: left center;
+      transform: scaleX(0);
       pointer-events: none;
     }
 
@@ -154,17 +156,38 @@ import { BRAND_IDENTITY } from './data/catalog.data';
     }
   `],
 })
-export class App {
+export class App implements AfterViewInit, OnDestroy {
+  @ViewChild('progressBar', { static: true }) progressBar!: ElementRef<HTMLElement>;
+  private readonly zone = inject(NgZone);
+  private rafId = 0;
+  private onScrollBound = () => this.scheduleProgressUpdate();
+
   readonly brand = BRAND_IDENTITY;
-  readonly scrollProgress = signal(0);
   readonly whatsAppQuickUrl = `https://wa.me/${BRAND_IDENTITY.whatsappNumber}?text=${encodeURIComponent('Assalamu Alaikum AL-MOHAMMAD PERFUME, I would like to inquire about your perfume collection.')}`;
 
-  @HostListener('window:scroll')
-  onScroll(): void {
+  ngAfterViewInit(): void {
     if (typeof window === 'undefined') return;
-    const doc = document.documentElement;
-    const max = doc.scrollHeight - doc.clientHeight;
-    const pct = max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0;
-    this.scrollProgress.set(pct);
+    this.zone.runOutsideAngular(() => {
+      window.addEventListener('scroll', this.onScrollBound, { passive: true });
+      this.scheduleProgressUpdate();
+    });
+  }
+
+  private scheduleProgressUpdate(): void {
+    if (this.rafId) return;
+    this.rafId = requestAnimationFrame(() => {
+      this.rafId = 0;
+      const doc = document.documentElement;
+      const max = doc.scrollHeight - doc.clientHeight;
+      const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      this.progressBar.nativeElement.style.transform = `scaleX(${ratio})`;
+    });
+  }
+
+  ngOnDestroy(): void {
+    if (typeof window !== 'undefined') {
+      window.removeEventListener('scroll', this.onScrollBound);
+    }
+    if (this.rafId) cancelAnimationFrame(this.rafId);
   }
 }
